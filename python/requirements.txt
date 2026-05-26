@@ -1,0 +1,9 @@
+# Core dependencies (always required)
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Production dependencies (required for --once and --loop modes)
+# Not required for --demo mode
+datadog-api-client>=2.26.0
+anthropic>=0.39.0
+requests>=2.31.0

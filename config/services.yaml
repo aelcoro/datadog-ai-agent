@@ -1,0 +1,32 @@
+# Servicios a monitorizar. El agente se centra en estos y usa los baselines
+# como referencia para decidir si una señal es anómala.
+services:
+  - name: api-gateway
+    env: prod
+    error_rate_baseline_pct: 0.5
+    latency_p95_baseline_ms: 250
+    log_query: "service:api-gateway env:prod status:(error OR warn)"
+  - name: checkout-service
+    env: prod
+    error_rate_baseline_pct: 0.1
+    latency_p95_baseline_ms: 400
+    log_query: "service:checkout-service env:prod status:error"
+  - name: auth-service
+    env: prod
+    error_rate_baseline_pct: 0.2
+    latency_p95_baseline_ms: 150
+    log_query: "service:auth-service env:prod status:error"
+
+# Métricas adicionales que se piden a Datadog por servicio
+metrics:
+  - "avg:trace.http.request.errors{service:$SERVICE,env:$ENV}.as_rate()"
+  - "p95:trace.http.request.duration{service:$SERVICE,env:$ENV}"
+  - "avg:system.cpu.user{service:$SERVICE,env:$ENV}"
+  - "avg:system.mem.used{service:$SERVICE,env:$ENV}"
+
+# Eventos de Datadog a ingerir (deploys, CI, monitors)
+event_tags:
+  - "source:github"
+  - "source:gitlab"
+  - "source:ci"
+  - "source:deploy"
