@@ -1,0 +1,17 @@
+
+======================================================================
+  SLACK NOTIFICATION (would be sent to #ops-alerts)
+======================================================================
+🚨  *Incident detected — checkout-service*  [HIGH]
+   Confidence: 92%
+
+*Summary*: Checkout-service order_create endpoint degrading: error rate up 42x and p95 latency up 12x within minutes of v2.34.1 deploy.
+
+*Probable cause*: The v2.34.1 deploy 12 minutes ago changed the order_create query plan (PR #4521). The new plan is likely causing DB timeouts and exhausting the connection pool. Pattern is consistent with a missing or wrong index for the new query shape.
+
+*Suggested next actions*:
+   1. Rollback checkout-service to v2.34.0 immediately — error rate at 4.2% with active customer impact.
+   2. Verify connection pool saturation on checkout-prod-3 and checkout-prod-7 hosts.
+   3. After rollback, ask DB team to EXPLAIN the new query plan from PR #4521 before re-attempting deploy.
+======================================================================
+
